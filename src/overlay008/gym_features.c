@@ -37,6 +37,7 @@
 #include "field_message.h"
 #include "field_system.h"
 #include "field_task.h"
+#include "follower_mon.h"
 #include "heap.h"
 #include "map_header_data.h"
 #include "map_object.h"
@@ -518,6 +519,7 @@ static BOOL PastoriaGym_PressOrangeButton(FieldTask *taskMan)
     case 2:
         DynamicTerrainHeightManager_SetHeight(PASTORIA_WATER_PLATE_INDEX, PASTORIA_WATER_HEIGHT_LOW, fieldSystem->dynamicTerrainHeightMan);
         Sound_StopEffect(SEQ_SE_DP_FW056_sseq, 0);
+        FollowerMon_RecalculateHeight(fieldSystem); // ENTRY P114: a follower on the water floor goes with it
         (*state)++;
         break;
     case 3:
@@ -592,6 +594,7 @@ static BOOL PastoriaGym_PressGreenButton(FieldTask *taskMan)
     case 4:
         DynamicTerrainHeightManager_SetHeight(PASTORIA_WATER_PLATE_INDEX, PASTORIA_WATER_HEIGHT_MIDDLE, fieldSystem->dynamicTerrainHeightMan);
         Sound_StopEffect(SEQ_SE_DP_FW056_sseq, 0);
+        FollowerMon_RecalculateHeight(fieldSystem); // ENTRY P114: a follower on the water floor goes with it
         (*state)++;
         break;
     case 5:
@@ -635,6 +638,7 @@ static BOOL PastoriaGym_PressBlueButton(FieldTask *taskMan)
     case 2:
         DynamicTerrainHeightManager_SetHeight(PASTORIA_WATER_PLATE_INDEX, PASTORIA_WATER_HEIGHT_HIGH, fieldSystem->dynamicTerrainHeightMan);
         Sound_StopEffect(SEQ_SE_DP_FW056_sseq, 0);
+        FollowerMon_RecalculateHeight(fieldSystem); // ENTRY P114: a follower on the water floor goes with it
         (*state)++;
         break;
     case 3:
